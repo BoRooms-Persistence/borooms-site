@@ -158,19 +158,18 @@ figcaption span:last-child { color: var(--grey); }
 /* Shows: one stack of photos per show; the top one is dealt to the back */
 .shows { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(48px, 6vw, 88px) var(--m); }
 .show figcaption { padding-top: 14px; }
-.show figcaption .n { margin-left: auto; color: var(--grey); font-weight: 400; }
-.show figcaption span:nth-child(2) { color: var(--grey); }
-.show figcaption span:first-child { margin-right: auto; }
-.show figcaption { flex-wrap: wrap; column-gap: 10px; }
-.show figcaption span:nth-child(2) { order: 3; width: 100%; margin-top: -2px; }
+.show figcaption { display: block; }
+.show figcaption span { display: block; }
+.show figcaption .a { font-weight: 600; }
+.show figcaption .y { color: var(--grey); }
 .deck {
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden;
 }
 /* One photo at a time, at the same 4:5 as the hero; the next one fades in over it */
-.deck img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.js .deck img { opacity: 0; transition: opacity .9s ease; }
-.js .deck img.on { opacity: 1; z-index: 2; }
-.js .deck img.prev { opacity: 1; z-index: 1; transition: none; }
+.deck img, .deck video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.js .deck img, .js .deck video { opacity: 0; transition: opacity .9s ease; }
+.js .deck img.on, .js .deck video.on { opacity: 1; z-index: 2; }
+.js .deck img.prev, .js .deck video.prev { opacity: 1; z-index: 1; transition: none; }
 /* Where you are, as a thin part bar like the one at the top */
 .ticks { display: flex; gap: 2px; margin-top: 10px; }
 .ticks i { flex: 1; height: 2px; background: var(--part); transition: background .4s; }
@@ -291,4 +290,3 @@ figcaption span:last-child { color: var(--grey); }
 .list-head { font-size: 13px; font-weight: 500; color: var(--grey); margin: 0 0 6px; }
 .list + .list-head { margin-top: 40px; }
 .list.past li span:first-child { font-weight: 500; }
-.show figcaption .by { display: block; font-style: normal; }
