@@ -286,3 +286,8 @@ figcaption span:last-child { color: var(--grey); }
   .about-lead { flex-direction: column; align-items: flex-start; gap: 8px; }
   .about .portrait.mini { width: 46%; align-self: flex-start; }
 }
+
+/* Clients: who he works for now, then earlier work as references */
+.list-head { font-size: 13px; font-weight: 500; color: var(--grey); margin: 0 0 6px; }
+.list + .list-head { margin-top: 40px; }
+.list.past li span:first-child { font-weight: 500; }
