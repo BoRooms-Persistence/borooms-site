@@ -79,7 +79,7 @@ figcaption span:last-child { color: var(--grey); }
 .list li span:first-child { font-weight: 600; }
 .list li i { font-style: normal; font-weight: 400; color: var(--grey); margin-left: 6px; }
 .list li span:last-child { color: var(--grey); text-align: right; }
-.list a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.list a, .show figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* Contact */
 .contact { padding: clamp(80px, 10vw, 140px) var(--m) clamp(64px, 8vw, 120px); }
