@@ -291,3 +291,4 @@ figcaption span:last-child { color: var(--grey); }
 .list-head { font-size: 13px; font-weight: 500; color: var(--grey); margin: 0 0 6px; }
 .list + .list-head { margin-top: 40px; }
 .list.past li span:first-child { font-weight: 500; }
+.show figcaption .by { display: block; font-style: normal; }
