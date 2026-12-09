@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A DJ silhouetted against a fan of white beams at O2 Academy Brixton">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2026120902">
 </head>
 <body>
 
@@ -63,11 +63,11 @@
     </figure>
   </section>
 
-  <section class="open" aria-label="The Roundhouse, London">
+  <section class="open long" aria-label="The Roundhouse, London">
     <div class="open-stage">
       <div class="open-pic spot" style="--sr: 320px"><img src="img/wide.jpg" width="2700" height="1800" alt="The full Roundhouse seen from the balcony, blue light through the iron arches"></div>
       <p class="open-line">Three years<br>on the road</p>
-      <p class="open-artists"><span>Lost Frequencies</span><span>Dimitri Vegas &amp; Like Mike</span><span>Timmy Trumpet</span><span>Angèle</span><span>Giolì &amp; Assia</span></p>
+      <p class="open-artists"><span>Lost Frequencies</span><span>Dimitri Vegas &amp; Like Mike</span><span>DJ Snake</span><span>Timmy Trumpet</span><span>Angèle</span><span>Adriatique</span><span>Giolì &amp; Assia</span><span>Rave Rebels</span><span>Full Circle</span><span>Hangar Brussels</span><span>Never Fear Shadows</span></p>
       <p class="open-cap"><span>Roundhouse</span><span>London · 2025</span></p>
     </div>
   </section>
@@ -241,7 +241,8 @@
       // one artist at a time: the next name comes in as you scroll on, the last one goes
       const names = stage.querySelectorAll('.open-artists span');
       if (names.length) {
-        const on = Math.min(names.length - 1, Math.max(0, Math.floor((p - .55) / .4 * names.length)));
+        names[0].parentNode.style.opacity = ease((p - .4) / .08);
+        const on = Math.min(names.length - 1, Math.max(0, Math.floor((p - .44) / .54 * names.length)));
         names.forEach((el, i) => { el.classList.toggle('on', i === on); el.classList.toggle('gone', i < on); });
       }
     });

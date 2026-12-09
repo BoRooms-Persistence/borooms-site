@@ -128,6 +128,7 @@ figcaption span:last-child { color: var(--grey); }
 .hero-shot figcaption { position: relative; z-index: 1; }
 
 .open { position: relative; height: 200vh; margin-top: clamp(24px, 3vw, 48px); }
+.open.long { height: 360vh; }
 .open-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
 .open-pic { position: absolute; inset: 0; clip-path: inset(var(--ct, 18%) var(--cs, 30%) var(--cb, 18%) var(--cs, 30%)); will-change: clip-path; }
 .open-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--sc, 1.15)); will-change: transform; }
@@ -141,7 +142,7 @@ figcaption span:last-child { color: var(--grey); }
 .open-artists {
   position: absolute; z-index: 1; left: var(--m); right: var(--m); top: calc(50% + clamp(70px, 8.5vw, 140px)); margin: 0;
   display: grid; justify-items: center; text-align: center; opacity: var(--tx, 0);
-  color: #fff; font-size: clamp(17px, 1.7vw, 24px); text-shadow: 0 1px 12px rgba(0,0,0,.6);
+  color: #fff; font-size: clamp(20px, 2.2vw, 32px); text-shadow: 0 1px 12px rgba(0,0,0,.6);
 }
 .open-artists span { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
 .open-artists span.on { opacity: 1; transform: none; }
@@ -155,7 +156,7 @@ figcaption span:last-child { color: var(--grey); }
   .open { height: 160vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .open { height: auto; }
+  .open, .open.long { height: auto; }
   .open-stage { position: relative; height: 80vh; }
   .open-pic { clip-path: none; }
   .open-pic img { transform: none; }
