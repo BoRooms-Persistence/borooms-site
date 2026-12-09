@@ -128,7 +128,6 @@ figcaption span:last-child { color: var(--grey); }
 .hero-shot figcaption { position: relative; z-index: 1; }
 
 .open { position: relative; height: 200vh; margin-top: clamp(24px, 3vw, 48px); }
-.open.long { height: 360vh; }
 .open-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
 .open-pic { position: absolute; inset: 0; clip-path: inset(var(--ct, 18%) var(--cs, 30%) var(--cb, 18%) var(--cs, 30%)); will-change: clip-path; }
 .open-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--sc, 1.15)); will-change: transform; }
@@ -156,7 +155,7 @@ figcaption span:last-child { color: var(--grey); }
   .open { height: 160vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .open, .open.long { height: auto; }
+  .open { height: auto; }
   .open-stage { position: relative; height: 80vh; }
   .open-pic { clip-path: none; }
   .open-pic img { transform: none; }

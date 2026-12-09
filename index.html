@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A DJ silhouetted against a fan of white beams at O2 Academy Brixton">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
-<link rel="stylesheet" href="style.css?v=2026120902">
+<link rel="stylesheet" href="style.css?v=2026120904">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
     </figure>
   </section>
 
-  <section class="open long" aria-label="The Roundhouse, London">
+  <section class="open" aria-label="The Roundhouse, London">
     <div class="open-stage">
       <div class="open-pic spot" style="--sr: 320px"><img src="img/wide.jpg" width="2700" height="1800" alt="The full Roundhouse seen from the balcony, blue light through the iron arches"></div>
       <p class="open-line">Three years<br>on the road</p>
@@ -135,17 +135,19 @@
         <h3 class="list-head">Now</h3>
         <ul class="list">
           <li><span>Lost Frequencies</span><span>Programmer &amp; operator, on tour</span></li>
-          <li><span>Hangar Brussels</span><span>Programmer &amp; operator, events</span></li>
-          <li><span>Never Fear Shadows</span><span>Freelance lighting &amp; video</span></li>
+          <li><span>Hangar Brussels</span><span>Programmer &amp; operator, events and shows</span></li>
+          <li><span>Never Fear Shadows</span><span>Programmer &amp; operator</span></li>
         </ul>
         <h3 class="list-head">Earlier work</h3>
         <ul class="list past">
           <li><span>Dimitri Vegas &amp; Like Mike</span><span>Programmer &amp; operator</span></li>
           <li><span>Angèle <i>with Hangar Creates</i></span><span>Programmer &amp; operator</span></li>
-          <li><span>Timmy Trumpet</span><span>Programmer &amp; operator</span></li>
-          <li><span>Giolì &amp; Assia <i>with <a href="https://www.boxcat.studio" target="_blank" rel="noopener">Boxcat Studio</a></i></span><span>Lighting designer</span></li>
-          <li><span>Adriatique <i>with Cedric Duré</i></span><span>Operator</span></li>
-          <li><span>Rave Rebels <i>with Kristof Blancquaert</i></span><span>Programmer &amp; operator</span></li>
+          <li><span>Timmy Trumpet</span><span>Operator, selected shows</span></li>
+          <li><span>Giolì &amp; Assia <i>with <a href="https://www.boxcat.studio" target="_blank" rel="noopener">Boxcat Studio</a></i></span><span>Lighting designer, programmer &amp; operator</span></li>
+          <li><span>Adriatique <i>with Cedric Duré</i></span><span>Assistant programmer</span></li>
+          <li><span>Rave Rebels <i>with Kristof Blancquaert</i></span><span>Programmer &amp; second operator</span></li>
+          <li><span>Full Circle</span><span>Programmer &amp; operator, Antwerpen-Centraal</span></li>
+          <li><span>DJ Snake <i>covering for <a href="https://www.instagram.com/sircolugna/" target="_blank" rel="noopener">@sircolugna</a></i></span><span>Stand-in operator</span></li>
         </ul>
       </div>
     </div>
@@ -241,8 +243,10 @@
       // one artist at a time: the next name comes in as you scroll on, the last one goes
       const names = stage.querySelectorAll('.open-artists span');
       if (names.length) {
-        names[0].parentNode.style.opacity = ease((p - .4) / .08);
-        const on = Math.min(names.length - 1, Math.max(0, Math.floor((p - .44) / .54 * names.length)));
+        // spread over the whole time the picture is on screen, sliding out included, so the page scrolls at its usual length
+        // they come in with "Three years on the road" (p = .55) and fade with it (--tx)
+        const q = (lead - r.top) / (r.height + lead), q0 = .55 * (r.height - vh + lead) / (r.height + lead);
+        const on = Math.min(names.length - 1, Math.max(0, Math.floor((q - q0) / (.8 - q0) * names.length)));
         names.forEach((el, i) => { el.classList.toggle('on', i === on); el.classList.toggle('gone', i < on); });
       }
     });
