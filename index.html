@@ -67,7 +67,7 @@
     <div class="open-stage">
       <div class="open-pic spot" style="--sr: 320px"><img src="img/wide.jpg" width="2700" height="1800" alt="The full Roundhouse seen from the balcony, blue light through the iron arches"></div>
       <p class="open-line">Three years<br>on the road</p>
-      <p class="open-artists"><span>Lost Frequencies</span><span>Dimitri Vegas &amp; Like Mike</span><span>DJ Snake</span><span>Timmy Trumpet</span><span>Angèle</span><span>Adriatique</span><span>Giolì &amp; Assia</span><span>Rave Rebels</span><span>Full Circle</span><span>Hangar Brussels</span><span>Never Fear Shadows</span></p>
+      <p class="open-artists"><span>Lost Frequencies</span><span>Dimitri Vegas &amp; Like Mike</span><span>DJ Snake</span><span>Solomun</span><span>Timmy Trumpet</span><span>Angèle</span><span>Adriatique</span><span>Giolì &amp; Assia</span><span>Rave Rebels</span><span>Tomorrowland Winter</span><span>WeCanDance</span><span>Full Circle</span><span>Hangar Events</span><span>Never Fear Shadows</span></p>
       <p class="open-cap"><span>Roundhouse</span><span>London · 2025</span></p>
     </div>
   </section>
@@ -121,7 +121,7 @@
           </div>
           <p>Bo Rooms is a 24-year-old lighting programmer and operator from Belgium. He builds and runs shows on grandMA3 for artists who tour the world.</p>
         </div>
-        <p class="more">He grew up backstage, with a dad who works in theatre. At <a href="https://www.neverfearshadows.be" target="_blank" rel="noopener">Never Fear Shadows</a>, where he started in television and still freelances on lighting and video, he learned the craft properly: how to light a person, how to light a stage, and how light reads on camera. He has also lit runway shows during fashion weeks in Paris and Milan.</p>
+        <p class="more">He grew up backstage, with a dad who works in theatre. At <a href="https://www.neverfearshadows.be" target="_blank" rel="noopener">Never Fear Shadows</a>, where he started in television and still freelances on lighting and video, he learned the craft properly: how to light a person, how to light a stage, and how light reads on camera. For them he programs and operates TV shows such as Liefde voor Muziek, The Masked Singer, Dancing with the Stars, I Can See Your Voice and Ik Vraag Het Aan. He has also lit runway shows during fashion weeks in Paris and Milan.</p>
         <p class="more">From there he moved on to festival and arena shows with Dimitri Vegas &amp; Like Mike. Today his focus is Lost Frequencies: for three years now he has programmed and run their show around the world, from club stages to festival main stages and stadiums.</p>
         <p class="more">He loves the travel, a different corner of the world every week, and he loves making shows: building the moments a crowd remembers.</p>
         <dl class="facts">
@@ -135,12 +135,14 @@
         <h3 class="list-head">Now</h3>
         <ul class="list">
           <li><span>Lost Frequencies</span><span>Programmer &amp; operator, on tour</span></li>
-          <li><span>Hangar Brussels</span><span>Programmer &amp; operator, events and shows</span></li>
-          <li><span>Never Fear Shadows</span><span>Programmer &amp; operator</span></li>
+          <li><span><a href="https://thehangar.be" target="_blank" rel="noopener">Hangar Events</a></span><span>Programmer &amp; operator, shows with Solomun, Funk Tribu and more</span></li>
+          <li><span>Never Fear Shadows</span><span>Programmer &amp; operator, TV and events</span></li>
         </ul>
         <h3 class="list-head">Earlier work</h3>
         <ul class="list past">
-          <li><span>Dimitri Vegas &amp; Like Mike</span><span>Programmer &amp; operator</span></li>
+          <li><span>Dimitri Vegas &amp; Like Mike</span><span>Programmer &amp; operator; India tour: lighting advance for Elliott Mountford (Ti22)</span></li>
+          <li><span>Tomorrowland Winter</span><span>Programmer &amp; operator, mountain stage</span></li>
+          <li><span>WeCanDance</span><span>Programmer &amp; operator</span></li>
           <li><span>Angèle <i>with Hangar Creates</i></span><span>Programmer &amp; operator</span></li>
           <li><span>Timmy Trumpet</span><span>Operator, selected shows</span></li>
           <li><span>Giolì &amp; Assia <i>with <a href="https://www.boxcat.studio" target="_blank" rel="noopener">Boxcat Studio</a></i></span><span>Lighting designer, programmer &amp; operator</span></li>
@@ -246,7 +248,7 @@
         // spread over the whole time the picture is on screen, sliding out included, so the page scrolls at its usual length
         // they come in with "Three years on the road" (p = .55) and fade with it (--tx)
         const q = (lead - r.top) / (r.height + lead), q0 = .55 * (r.height - vh + lead) / (r.height + lead);
-        const on = Math.min(names.length - 1, Math.max(0, Math.floor((q - q0) / (.8 - q0) * names.length)));
+        const on = Math.min(names.length - 1, Math.max(0, Math.floor((q - q0) / (.84 - q0) * names.length)));
         names.forEach((el, i) => { el.classList.toggle('on', i === on); el.classList.toggle('gone', i < on); });
       }
     });
