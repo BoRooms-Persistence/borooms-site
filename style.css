@@ -189,18 +189,9 @@ figcaption span:last-child { color: var(--grey); }
 @media (max-width: 1000px) { .shows { grid-template-columns: repeat(2, 1fr); gap: 48px 20px; } }
 @media (prefers-reduced-motion: reduce) { .js .show .deck { clip-path: none; } .deck img { transition: none; } }
 
-/* Scan lines: over a photo, fine horizontal lines like the ones the portrait is drawn in gather around the mouse and drift slowly */
-.spot::after {
-  content: ''; position: absolute; inset: 0; z-index: 40; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.5) 0 1.5px, rgba(0,0,0,0) 1.5px 4.5px);
-  -webkit-mask-image: radial-gradient(circle var(--sr, 190px) at var(--mx, 50%) var(--my, 50%), #000 0, rgba(0,0,0,.45) 50%, transparent 100%);
-  mask-image: radial-gradient(circle var(--sr, 190px) at var(--mx, 50%) var(--my, 50%), #000 0, rgba(0,0,0,.45) 50%, transparent 100%);
-  opacity: 0; transition: opacity .45s ease;
-  animation: scan 1.6s linear infinite paused;
-}
-.spot.lit::after { opacity: 1; animation-play-state: running; }
-@keyframes scan { to { background-position: 0 9px; } }
-@media (hover: none), (prefers-reduced-motion: reduce) { .spot::after { display: none; } }
+/* Engraving: around the mouse the photo is redrawn as horizontal lines that thicken where it is lit, like the portrait */
+.spot canvas.engrave { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .spot canvas.engrave { display: none; } }
 
 /* Portrait: five pencil drawings, one per angle; the head turns to follow the mouse.
    Large and cropped close, top right of the column beside the stage photo. On load it appears from the top down,

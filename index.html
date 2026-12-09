@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A DJ silhouetted against a fan of white beams at O2 Academy Brixton">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
-<link rel="stylesheet" href="style.css?v=2026120905">
+<link rel="stylesheet" href="style.css?v=2026120907">
 </head>
 <body>
 
@@ -341,25 +341,75 @@
   }, 2600);
 })();
 
-// Scan lines: the patch of lines trails the mouse a little
+// Engraving: around the mouse the photo turns into horizontal lines whose thickness follows the light,
+// the same drawing the portrait is made of. The patch trails the mouse a little and fades in and out.
 (() => {
   if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let el = null, tx = 0, ty = 0, x = 0, y = 0, run = false;
-  const tick = () => {
-    x += (tx - x) * .14; y += (ty - y) * .14;
-    if (el) { el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px'); }
-    run = el && (Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3);
-    if (run) requestAnimationFrame(tick);
+  const CW = 2, RH = 4;                        // one cell: 2px wide, one line every 4px
+  let el = null, cv = null, g = null, w = 0, h = 0, cols = 0, rows = 0, px = null, srcEl = null, lastSample = 0;
+  let x = 0, y = 0, tx = 0, ty = 0, a = 0, raf = 0;
+  const top = s => s.matches('.deck') ? s.querySelector('img.on, video.on') || s.querySelector('img') : s.querySelector('img');
+  const sample = () => {
+    const m = top(el); srcEl = m; px = null; lastSample = performance.now();
+    if (!m) return;
+    const nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight; if (!nw || !nh) return;
+    const c = document.createElement('canvas'); c.width = cols; c.height = rows;
+    const x2 = c.getContext('2d', { willReadFrequently: true });
+    const s = Math.max(w / nw, h / nh), sw = w / s, sh = h / s;          // object-fit: cover, centred
+    try { x2.drawImage(m, (nw - sw) / 2, (nh - sh) / 2, sw, sh, 0, 0, cols, rows); px = x2.getImageData(0, 0, cols, rows).data; } catch (e) { px = null; }
   };
+  const fit = () => {
+    const r = el.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    w = r.width; h = r.height; cols = Math.ceil(w / CW); rows = Math.ceil(h / RH);
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d); g.setTransform(d, 0, 0, d, 0, 0);
+    sample();
+  };
+  const draw = ms => {
+    raf = 0; if (!el || !g) return;
+    const lit = el.classList.contains('lit');
+    a += ((lit ? 1 : 0) - a) * .1; x += (tx - x) * .16; y += (ty - y) * .16;
+    const m = top(el);
+    if (m !== srcEl || (m && m.tagName === 'VIDEO' && ms - lastSample > 250)) sample();
+    g.clearRect(0, 0, w, h);
+    if (px && a > .01) {
+      const t = ms / 1000, R = Math.max(70, Math.min(170, Math.min(w, h) * .3)), R2 = R * R;
+      const c0 = Math.max(0, Math.floor((x - R * 1.8) / CW)), c1 = Math.min(cols, Math.ceil((x + R * 1.8) / CW));
+      const r0 = Math.max(0, Math.floor((y - R * 1.8) / RH)), r1 = Math.min(rows, Math.ceil((y + R * 1.8) / RH));
+      for (let j = r0; j < r1; j++) {
+        const cy = j * RH, dy = cy + RH / 2 - y;
+        for (let i = c0; i < c1; i++) {
+          const cx = i * CW, dx = cx - x, f = Math.exp(-(dx * dx + dy * dy) / R2) * a;
+          if (f < .03) continue;
+          const k = (j * cols + i) * 4, r = px[k], gg = px[k + 1], b = px[k + 2];
+          const l = (r * .3 + gg * .59 + b * .11) / 255, th = Math.min(3.6, l * 4.2 + .15), wob = Math.sin(t * 2 + cx * .03) * .6;
+          g.fillStyle = `rgba(8,8,10,${.92 * f})`; g.fillRect(cx, cy, CW, RH);
+          g.fillStyle = `rgba(${r},${gg},${b},${f})`; g.fillRect(cx, cy + RH / 2 - th / 2 + wob, CW, th);
+        }
+      }
+    }
+    if (lit || a > .01) raf = requestAnimationFrame(draw);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(draw); };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const s = e.target.closest?.('.spot') || (e.target.closest?.('.open-stage')?.querySelector('.spot'));
-    if (s !== el) { el?.classList.remove('lit'); el = s; if (el) { const r = el.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; el.classList.add('lit'); } }
-    if (!el) return;
-    const r = el.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
-    if (!run) { run = true; requestAnimationFrame(tick); }
+    if (s !== el) {
+      el?.classList.remove('lit');
+      if (s) {
+        g?.clearRect(0, 0, w, h);          // leave the last photo clean
+        el = s; cv = s.querySelector('canvas.engrave');
+        if (!cv) { cv = document.createElement('canvas'); cv.className = 'engrave'; cv.setAttribute('aria-hidden', 'true'); s.appendChild(cv); }
+        g = cv.getContext('2d'); fit(); a = 0;
+        const r = s.getBoundingClientRect(); x = tx = e.clientX - r.left; y = ty = e.clientY - r.top;
+        s.classList.add('lit');
+      }
+    }
+    if (!s) return;
+    const r = el.getBoundingClientRect();
+    if (Math.abs(r.width - w) > 1 || Math.abs(r.height - h) > 1) fit();
+    tx = e.clientX - r.left; ty = e.clientY - r.top; go();
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { el?.classList.remove('lit'); el = null; });
+  document.addEventListener('pointerleave', () => { el?.classList.remove('lit'); });
 })();
 
 
